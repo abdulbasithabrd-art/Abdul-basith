@@ -66,10 +66,10 @@
     left: 50%;
     transform: translate(-50%, -50%);
     background-color: var(--color-primary);
-    color: white;
+    color: var(--color-text-inverse);
     padding: 1rem 2.5rem;
     border-radius: 16px;
-    box-shadow: 0 8px 24px rgba(255, 105, 180, 0.4);
+    box-shadow: var(--shadow-lg);
     z-index: 10;
     font-size: 1.8rem;
     font-weight: bold;

@@ -26,13 +26,13 @@
 /* Image animation - appears first */
 .transition-image {
     opacity: 0; /* Prevent FOUC */
-    animation: romantic-entrance var(--transition-image-duration) ease-out var(--transition-image-delay) forwards;
+    animation: romantic-entrance var(--transition-image-duration) var(--ease-decelerate) var(--transition-image-delay) forwards;
 }
 
 /* Text animation - appears after image (staggered) */
 .transition-text {
     opacity: 0; /* Prevent FOUC */
-    animation: romantic-entrance var(--transition-text-duration) ease-out var(--transition-text-delay) forwards;
+    animation: romantic-entrance var(--transition-text-duration) var(--ease-decelerate) var(--transition-text-delay) forwards;
 }
 
 /* Reduced motion accessibility - simple fade only */
@@ -47,10 +47,10 @@
     }
 
     .transition-image {
-        animation: simple-fade 0.5s ease-out var(--transition-image-delay) forwards;
+        animation: simple-fade 0.5s var(--ease-standard) var(--transition-image-delay) forwards;
     }
 
     .transition-text {
-        animation: simple-fade 0.5s ease-out var(--transition-text-delay) forwards;
+        animation: simple-fade 0.5s var(--ease-standard) var(--transition-text-delay) forwards;
     }
 }

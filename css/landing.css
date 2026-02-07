@@ -6,7 +6,7 @@
     height: auto;
     border-radius: 50%;
     margin-bottom: 1.5rem;
-    box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+    box-shadow: var(--shadow-md);
     object-fit: cover;
 }
 
@@ -87,10 +87,10 @@
 /* Pulse glow animation for hover */
 @keyframes pulse-glow {
     0%, 100% {
-        box-shadow: 0 0 20px rgba(255, 105, 180, 0.4);
+        box-shadow: var(--shadow-glow);
     }
     50% {
-        box-shadow: 0 0 40px rgba(255, 105, 180, 0.8), 0 0 60px rgba(255, 105, 180, 0.6);
+        box-shadow: var(--shadow-glow-intense);
     }
 }
 
@@ -115,7 +115,7 @@
     border: none;
     border-radius: 8px;
     cursor: pointer;
-    transition: all 0.3s ease-out;
+    transition: transform var(--transition-fast) var(--ease-standard), background-color var(--transition-fast) var(--ease-standard);
     font-family: var(--font-family);
 }
 
@@ -151,5 +151,12 @@
     .no-button {
         padding: 0.6rem 1.5rem;
         font-size: 0.9rem;
+    }
+}
+
+/* Accessibility - Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    .heart-button:hover {
+        animation: none;
     }
 }
