@@ -115,7 +115,7 @@
     border: none;
     border-radius: 8px;
     cursor: pointer;
-    transition: transform var(--transition-fast) var(--ease-standard), background-color var(--transition-fast) var(--ease-standard);
+    transition: transform 0.08s var(--ease-standard), background-color var(--transition-fast) var(--ease-standard);
     font-family: var(--font-family);
 }
 
