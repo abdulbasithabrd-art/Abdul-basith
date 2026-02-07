@@ -28,17 +28,8 @@
 
     function initTransition() {
         const transitionView = document.getElementById('view-transition');
-        const continueButton = document.getElementById('btn-continue');
 
         if (!transitionView) return;
-
-        // Set up manual continue button
-        if (continueButton) {
-            continueButton.addEventListener('click', () => {
-                cleanupAutoAdvance(); // Prevent double-navigation
-                navigate('/collage');
-            });
-        }
 
         // Watch for active class changes to manage timer lifecycle
         const observer = new MutationObserver((mutations) => {
