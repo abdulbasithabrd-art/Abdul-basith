@@ -31,8 +31,14 @@
             // Small pause after celebration before transition
             await new Promise(resolve => setTimeout(resolve, 300));
 
-            // Navigate to transition view (router handles class switching)
-            navigate('/transition');
+            // Navigate to transition view — with fallback for file:// protocol
+            try {
+                navigate('/transition');
+            } catch (e) {
+                // Direct DOM switch if pushState fails (file:// URLs)
+                document.querySelectorAll('.view').forEach(function(v) { v.classList.remove('active'); });
+                document.getElementById('view-transition').classList.add('active');
+            }
         });
     }
 
@@ -94,18 +100,14 @@
     }
 
     function initDodgeButton(button) {
-        // Immediately place the No button as fixed, offset to the right
-        // of the heart button so it doesn't overlap on load
-        var yesBtn = document.getElementById('btn-yes');
-        var yesRect = yesBtn ? yesBtn.getBoundingClientRect() : null;
+        // Let the button render in its natural flex position (below the heart)
+        // then snapshot that position and switch to fixed
         var rect = button.getBoundingClientRect();
         button.style.position = 'fixed';
-        // Position to the right of the heart with spacing
-        var startLeft = yesRect ? yesRect.right + 40 : rect.left + 80;
-        var startTop = yesRect ? yesRect.top + yesRect.height / 2 - rect.height / 2 : rect.top;
-        button.style.left = startLeft + 'px';
-        button.style.top = startTop + 'px';
+        button.style.left = rect.left + 'px';
+        button.style.top = rect.top + 'px';
         button.style.zIndex = '1000';
+        button.style.margin = '0';
 
         document.addEventListener('pointermove', function(e) {
             var btnRect = button.getBoundingClientRect();

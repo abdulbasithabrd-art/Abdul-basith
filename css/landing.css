@@ -1,14 +1,15 @@
 /* Landing Page Specific Styles */
 
-/* Button Container Layout */
+/* Button Container Layout — stack vertically so No button doesn't overlap heart */
 .landing-buttons {
     position: relative;
     display: flex;
+    flex-direction: column;
     gap: 2rem;
     align-items: center;
     justify-content: center;
     margin-top: 2rem;
-    min-height: 100px;
+    min-height: 120px;
 }
 
 /* Heart-shaped Yes Button */
@@ -44,15 +45,15 @@
     right: 0;
 }
 
-/* Counter-rotate the text content */
+/* Counter-rotate the text content — visual center of heart is upper-left in pre-rotation coords */
 .heart-button-content {
     position: absolute;
-    top: 40%;
-    left: 50%;
+    top: 20%;
+    left: 30%;
     transform: translate(-50%, -50%) rotate(-45deg);
     color: white;
     font-weight: bold;
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     z-index: 1;
     white-space: nowrap;
 }

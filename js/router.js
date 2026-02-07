@@ -19,7 +19,11 @@ const routes = {
  * @param {string} path - The logical route path (e.g., '/transition')
  */
 function navigate(path) {
-    history.pushState({ path }, '', BASE_PATH + path);
+    try {
+        history.pushState({ path }, '', BASE_PATH + path);
+    } catch (e) {
+        // pushState may fail on file:// protocol — navigation still works via renderView
+    }
     renderView(path);
 }
 
