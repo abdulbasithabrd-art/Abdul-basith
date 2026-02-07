@@ -1,0 +1,104 @@
+# Roadmap: BeMyValentine
+
+## Overview
+
+A 5-phase journey from empty repository to deployed Valentine's Day surprise. Each phase delivers a complete page experience, building sequentially from landing question through celebration to final photo collage. The site deploys to GitHub Pages with a shareable link that starts fresh every visit.
+
+## Phases
+
+**Phase Numbering:**
+- Integer phases (1, 2, 3): Planned milestone work
+- Decimal phases (2.1, 2.2): Urgent insertions (marked with INSERTED)
+
+Decimal phases appear between their surrounding integers in numeric order.
+
+- [ ] **Phase 1: Foundation & Setup** - Project scaffolding and hosting infrastructure
+- [ ] **Phase 2: Landing Page Experience** - Question, interactive buttons, celebration
+- [ ] **Phase 3: Transition Animation** - Animated message and auto-advance
+- [ ] **Phase 4: Photo Collage** - Final page with scattered floating photos
+- [ ] **Phase 5: Theme & Music Polish** - Consistent styling and background music
+
+## Phase Details
+
+### Phase 1: Foundation & Setup
+**Goal**: Project is scaffolded with HTML structure and deployed to GitHub Pages with shareable link
+**Depends on**: Nothing (first phase)
+**Requirements**: DEPLOY-01, DEPLOY-02
+**Success Criteria** (what must be TRUE):
+  1. Three HTML pages exist (index.html, transition.html, collage.html)
+  2. Site is accessible via GitHub Pages URL
+  3. Every visit to the URL starts at the landing page
+  4. Basic navigation between pages works
+**Plans**: TBD
+
+Plans:
+- [ ] 01-01: [To be planned]
+
+### Phase 2: Landing Page Experience
+**Goal**: User sees the question and can interact with Yes/No buttons with celebration on Yes
+**Depends on**: Phase 1
+**Requirements**: LAND-01, LAND-02, LAND-03, LAND-04, LAND-05
+**Success Criteria** (what must be TRUE):
+  1. User sees "Will you be my Valentine Bubu?" as main heading
+  2. Heart-shaped Yes button beats and glows pink on hover
+  3. No button dodges away from cursor and cannot be clicked
+  4. Clicking Yes triggers hearts and confetti explosion
+  5. After celebration completes, page smoothly transitions to page 2
+**Plans**: TBD
+
+Plans:
+- [ ] 02-01: [To be planned]
+
+### Phase 3: Transition Animation
+**Goal**: User experiences the animated Valentine's message that auto-advances
+**Depends on**: Phase 2
+**Requirements**: TRANS-01, TRANS-02, TRANS-03
+**Success Criteria** (what must be TRUE):
+  1. User sees "Happy Valentine's day Bubuuuuuuuu" text with romantic animated entrance
+  2. Page automatically advances to collage page after 4 seconds
+  3. Transition between pages is smooth and polished
+**Plans**: TBD
+
+Plans:
+- [ ] 03-01: [To be planned]
+
+### Phase 4: Photo Collage
+**Goal**: User sees all 28 photos scattered beautifully with love message
+**Depends on**: Phase 3
+**Requirements**: COLL-01, COLL-02, COLL-03, COLL-04
+**Success Criteria** (what must be TRUE):
+  1. All 28 photos from Documents/ folder display scattered across the page
+  2. Photos appear as floating cards with rounded corners, soft shadows, and gentle bobbing animation
+  3. Pink center box displays "I LOVE YOUUUUUU :** :))"
+  4. Photos with different aspect ratios (portrait/landscape) all look good
+**Plans**: TBD
+
+Plans:
+- [ ] 04-01: [To be planned]
+
+### Phase 5: Theme & Music Polish
+**Goal**: Consistent romantic pink theme and music play throughout all three pages
+**Depends on**: Phase 4
+**Requirements**: THEME-01, THEME-02, THEME-03
+**Success Criteria** (what must be TRUE):
+  1. All three pages use consistent pink/romantic color scheme
+  2. All animations throughout the site are smooth and polished
+  3. Soft romantic background music plays continuously across all pages
+  4. Music continues playing when transitioning between pages
+**Plans**: TBD
+
+Plans:
+- [ ] 05-01: [To be planned]
+
+## Progress
+
+**Execution Order:**
+Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
+
+| Phase | Plans Complete | Status | Completed |
+|-------|----------------|--------|-----------|
+| 1. Foundation & Setup | 0/? | Not started | - |
+| 2. Landing Page Experience | 0/? | Not started | - |
+| 3. Transition Animation | 0/? | Not started | - |
+| 4. Photo Collage | 0/? | Not started | - |
+| 5. Theme & Music Polish | 0/? | Not started | - |

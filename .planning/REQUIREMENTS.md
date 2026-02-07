@@ -21,7 +21,7 @@
 
 ### Collage Page
 
-- [ ] **COLL-01**: All 28 photos from Documents/ displayed scattered across page
+- [ ] **COLL-01**: All 28 photos from Documents/ folder displayed scattered across page
 - [ ] **COLL-02**: Photos styled as floating cards (rounded corners, soft shadows, gentle bobbing)
 - [ ] **COLL-03**: Pink center box with "I LOVE YOUUUUUU :** :))"
 - [ ] **COLL-04**: Mixed aspect ratio photos handled gracefully
@@ -58,29 +58,29 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| LAND-01 | - | Pending |
-| LAND-02 | - | Pending |
-| LAND-03 | - | Pending |
-| LAND-04 | - | Pending |
-| LAND-05 | - | Pending |
-| TRANS-01 | - | Pending |
-| TRANS-02 | - | Pending |
-| TRANS-03 | - | Pending |
-| COLL-01 | - | Pending |
-| COLL-02 | - | Pending |
-| COLL-03 | - | Pending |
-| COLL-04 | - | Pending |
-| THEME-01 | - | Pending |
-| THEME-02 | - | Pending |
-| THEME-03 | - | Pending |
-| DEPLOY-01 | - | Pending |
-| DEPLOY-02 | - | Pending |
+| DEPLOY-01 | Phase 1 | Pending |
+| DEPLOY-02 | Phase 1 | Pending |
+| LAND-01 | Phase 2 | Pending |
+| LAND-02 | Phase 2 | Pending |
+| LAND-03 | Phase 2 | Pending |
+| LAND-04 | Phase 2 | Pending |
+| LAND-05 | Phase 2 | Pending |
+| TRANS-01 | Phase 3 | Pending |
+| TRANS-02 | Phase 3 | Pending |
+| TRANS-03 | Phase 3 | Pending |
+| COLL-01 | Phase 4 | Pending |
+| COLL-02 | Phase 4 | Pending |
+| COLL-03 | Phase 4 | Pending |
+| COLL-04 | Phase 4 | Pending |
+| THEME-01 | Phase 5 | Pending |
+| THEME-02 | Phase 5 | Pending |
+| THEME-03 | Phase 5 | Pending |
 
 **Coverage:**
 - v1 requirements: 17 total
-- Mapped to phases: 0
-- Unmapped: 17
+- Mapped to phases: 17
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-02-07*
-*Last updated: 2026-02-07 after initial definition*
+*Last updated: 2026-02-07 after roadmap creation with 100% coverage*
