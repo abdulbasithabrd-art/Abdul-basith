@@ -1,5 +1,15 @@
 /* Landing Page Specific Styles */
 
+/* Landing page image */
+.landing-image {
+    width: 180px;
+    height: auto;
+    border-radius: 50%;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+    object-fit: cover;
+}
+
 /* Button Container Layout — stack vertically so No button doesn't overlap heart */
 .landing-buttons {
     position: relative;
