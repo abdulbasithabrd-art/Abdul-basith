@@ -59,10 +59,10 @@ Plans:
   1. User sees "Happy Valentine's day Bubuuuuuuuu" text with romantic animated entrance
   2. Page automatically advances to collage page after 4 seconds
   3. Transition between pages is smooth and polished
-**Plans**: TBD
+**Plans**: 1 plan
 
 Plans:
-- [ ] 03-01: [To be planned]
+- [ ] 03-01-PLAN.md — Romantic animated entrance for image/text + 4-second auto-advance to collage
 
 ### Phase 4: Photo Collage
 **Goal**: User sees all 28 photos scattered beautifully with love message
