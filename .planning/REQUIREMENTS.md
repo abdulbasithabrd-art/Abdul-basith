@@ -15,9 +15,9 @@
 
 ### Transition Page
 
-- [ ] **TRANS-01**: Displays "Happy Valentine's day Bubuuuuuuuu" with romantic animated entrance
-- [ ] **TRANS-02**: Page auto-advances to collage page after 4 seconds
-- [ ] **TRANS-03**: Smooth animated transition between pages
+- [x] **TRANS-01**: Displays "Happy Valentine's day Bubuuuuuuuu" with romantic animated entrance
+- [x] **TRANS-02**: Page auto-advances to collage page after 4 seconds
+- [x] **TRANS-03**: Smooth animated transition between pages
 
 ### Collage Page
 
@@ -65,9 +65,9 @@
 | LAND-03 | Phase 2 | Complete |
 | LAND-04 | Phase 2 | Complete |
 | LAND-05 | Phase 2 | Complete |
-| TRANS-01 | Phase 3 | Pending |
-| TRANS-02 | Phase 3 | Pending |
-| TRANS-03 | Phase 3 | Pending |
+| TRANS-01 | Phase 3 | Complete |
+| TRANS-02 | Phase 3 | Complete |
+| TRANS-03 | Phase 3 | Complete |
 | COLL-01 | Phase 4 | Pending |
 | COLL-02 | Phase 4 | Pending |
 | COLL-03 | Phase 4 | Pending |
