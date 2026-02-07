@@ -118,6 +118,20 @@ h2 {
     justify-content: center;
 }
 
+/* Heart-shaped image frame */
+.heart-frame {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+}
+
+.heart-image {
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    clip-path: path('M110 190 C110 190 20 130 20 75 C20 45 45 20 75 20 C90 20 105 30 110 45 C115 30 130 20 145 20 C175 20 200 45 200 75 C200 130 110 190 110 190Z');
+    filter: drop-shadow(0 4px 15px rgba(255, 105, 180, 0.4));
+}
+
 /* Responsive Design */
 @media (max-width: 768px) {
     h1 {
