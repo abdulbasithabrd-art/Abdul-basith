@@ -9,11 +9,78 @@
     const DODGE_DISTANCE = 100;   // pixels to move away
     const DODGE_THRESHOLD = 150;  // start dodging when pointer within this distance
 
+    function initYesButton() {
+        const yesButton = document.getElementById('btn-yes');
+        const noButton = document.getElementById('btn-no');
+        if (!yesButton) return;
+
+        yesButton.addEventListener('click', async () => {
+            // Disable both buttons during celebration
+            yesButton.disabled = true;
+            yesButton.style.pointerEvents = 'none';
+            if (noButton) noButton.style.display = 'none';
+
+            // Run celebration
+            await celebrate();
+
+            // Small pause after celebration before transition
+            await new Promise(resolve => setTimeout(resolve, 300));
+
+            // Navigate to transition view (router handles class switching)
+            navigate('/transition');
+        });
+    }
+
+    async function celebrate() {
+        // Create heart shape from emoji
+        const heart = confetti.shapeFromText({ text: '❤️' });
+
+        // Main confetti burst from center
+        const burst1 = confetti({
+            particleCount: 100,
+            spread: 70,
+            origin: { y: 0.6 },
+            colors: ['#FF69B4', '#FFB6C1', '#FF1493', '#FFC0CB', '#FF85B3']
+        });
+
+        // Left side burst
+        const burst2 = confetti({
+            particleCount: 50,
+            angle: 60,
+            spread: 55,
+            origin: { x: 0, y: 0.7 },
+            colors: ['#FF69B4', '#FFB6C1', '#FF1493']
+        });
+
+        // Right side burst
+        const burst3 = confetti({
+            particleCount: 50,
+            angle: 120,
+            spread: 55,
+            origin: { x: 1, y: 0.7 },
+            colors: ['#FF69B4', '#FFB6C1', '#FF1493']
+        });
+
+        // Hearts explosion
+        const hearts = confetti({
+            particleCount: 30,
+            spread: 360,
+            shapes: [heart],
+            scalar: 2,
+            gravity: 0.8,
+            ticks: 100,
+            origin: { y: 0.5 }
+        });
+
+        // Wait for all animations to complete (~3-4 seconds)
+        await Promise.all([burst1, burst2, burst3, hearts]);
+    }
+
     function initLanding() {
         const noButton = document.getElementById('btn-no');
-        if (!noButton) return;
+        if (noButton) initDodgeButton(noButton);
 
-        initDodgeButton(noButton);
+        initYesButton();
     }
 
     function initDodgeButton(button) {
