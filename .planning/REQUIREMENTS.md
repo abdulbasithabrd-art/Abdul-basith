@@ -34,8 +34,8 @@
 
 ### Deployment
 
-- [ ] **DEPLOY-01**: Site deployed to free hosting (GitHub Pages)
-- [ ] **DEPLOY-02**: Shareable link that starts at landing page every visit
+- [x] **DEPLOY-01**: Site deployed to free hosting (GitHub Pages)
+- [x] **DEPLOY-02**: Shareable link that starts at landing page every visit
 
 ## v2 Requirements
 
@@ -58,8 +58,8 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| DEPLOY-01 | Phase 1 | Pending |
-| DEPLOY-02 | Phase 1 | Pending |
+| DEPLOY-01 | Phase 1 | Complete |
+| DEPLOY-02 | Phase 1 | Complete |
 | LAND-01 | Phase 2 | Pending |
 | LAND-02 | Phase 2 | Pending |
 | LAND-03 | Phase 2 | Pending |

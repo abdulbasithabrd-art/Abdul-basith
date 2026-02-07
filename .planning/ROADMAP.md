@@ -12,7 +12,7 @@ A 5-phase journey from empty repository to deployed Valentine's Day surprise. Ea
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Foundation & Setup** - Project scaffolding and hosting infrastructure
+- [x] **Phase 1: Foundation & Setup** - Project scaffolding and hosting infrastructure
 - [ ] **Phase 2: Landing Page Experience** - Question, interactive buttons, celebration
 - [ ] **Phase 3: Transition Animation** - Animated message and auto-advance
 - [ ] **Phase 4: Photo Collage** - Final page with scattered floating photos
@@ -32,8 +32,8 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 2 plans
 
 Plans:
-- [ ] 01-01-PLAN.md — Create SPA scaffold with 3 views, History API router, and base CSS theme
-- [ ] 01-02-PLAN.md — Deploy to GitHub Pages and verify live site
+- [x] 01-01-PLAN.md — Create SPA scaffold with 3 views, History API router, and base CSS theme
+- [x] 01-02-PLAN.md — Deploy to GitHub Pages and verify live site
 
 ### Phase 2: Landing Page Experience
 **Goal**: User sees the question and can interact with Yes/No buttons with celebration on Yes
@@ -98,7 +98,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation & Setup | 0/2 | Planned | - |
+| 1. Foundation & Setup | 2/2 | Complete | 2026-02-07 |
 | 2. Landing Page Experience | 0/? | Not started | - |
 | 3. Transition Animation | 0/? | Not started | - |
 | 4. Photo Collage | 0/? | Not started | - |
