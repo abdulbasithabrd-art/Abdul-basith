@@ -1,0 +1,56 @@
+/**
+ * Transition page animations
+ * Romantic entrance effects for image and text
+ */
+
+/* Animation timing custom properties */
+:root {
+    --transition-image-duration: 0.8s;
+    --transition-image-delay: 0.2s;
+    --transition-text-duration: 1s;
+    --transition-text-delay: 0.6s;
+}
+
+/* Romantic entrance animation - fade + scale + float-up */
+@keyframes romantic-entrance {
+    from {
+        opacity: 0;
+        transform: scale(0.8) translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* Image animation - appears first */
+.transition-image {
+    opacity: 0; /* Prevent FOUC */
+    animation: romantic-entrance var(--transition-image-duration) ease-out var(--transition-image-delay) forwards;
+}
+
+/* Text animation - appears after image (staggered) */
+.transition-text {
+    opacity: 0; /* Prevent FOUC */
+    animation: romantic-entrance var(--transition-text-duration) ease-out var(--transition-text-delay) forwards;
+}
+
+/* Reduced motion accessibility - simple fade only */
+@media (prefers-reduced-motion: reduce) {
+    @keyframes simple-fade {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+
+    .transition-image {
+        animation: simple-fade 0.5s ease-out var(--transition-image-delay) forwards;
+    }
+
+    .transition-text {
+        animation: simple-fade 0.5s ease-out var(--transition-text-delay) forwards;
+    }
+}
