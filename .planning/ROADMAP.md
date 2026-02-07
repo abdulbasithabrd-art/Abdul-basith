@@ -21,18 +21,19 @@ Decimal phases appear between their surrounding integers in numeric order.
 ## Phase Details
 
 ### Phase 1: Foundation & Setup
-**Goal**: Project is scaffolded with HTML structure and deployed to GitHub Pages with shareable link
+**Goal**: Project is scaffolded as a single-page app with 3 views (landing, transition, collage) and deployed to GitHub Pages with shareable link
 **Depends on**: Nothing (first phase)
 **Requirements**: DEPLOY-01, DEPLOY-02
 **Success Criteria** (what must be TRUE):
-  1. Three HTML pages exist (index.html, transition.html, collage.html)
+  1. Three views exist in single index.html (landing, transition, collage)
   2. Site is accessible via GitHub Pages URL
   3. Every visit to the URL starts at the landing page
-  4. Basic navigation between pages works
-**Plans**: TBD
+  4. Basic navigation between views works via JS router
+**Plans**: 2 plans
 
 Plans:
-- [ ] 01-01: [To be planned]
+- [ ] 01-01-PLAN.md — Create SPA scaffold with 3 views, History API router, and base CSS theme
+- [ ] 01-02-PLAN.md — Deploy to GitHub Pages and verify live site
 
 ### Phase 2: Landing Page Experience
 **Goal**: User sees the question and can interact with Yes/No buttons with celebration on Yes
@@ -97,7 +98,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation & Setup | 0/? | Not started | - |
+| 1. Foundation & Setup | 0/2 | Planned | - |
 | 2. Landing Page Experience | 0/? | Not started | - |
 | 3. Transition Animation | 0/? | Not started | - |
 | 4. Photo Collage | 0/? | Not started | - |
