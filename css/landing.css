@@ -2,25 +2,25 @@
 
 /* Button Container Layout */
 .landing-buttons {
+    position: relative;
     display: flex;
     gap: 2rem;
     align-items: center;
     justify-content: center;
     margin-top: 2rem;
-    flex-wrap: wrap;
+    min-height: 100px;
 }
 
 /* Heart-shaped Yes Button */
 .heart-button {
     position: relative;
-    width: 100px;
-    height: 100px;
+    width: 60px;
+    height: 60px;
     background: var(--color-primary);
     transform: rotate(45deg);
     border: none;
     cursor: pointer;
     will-change: transform;
-    animation: heartbeat 1.5s ease-in-out infinite;
 }
 
 /* Heart shape pseudo-elements */
@@ -28,19 +28,19 @@
 .heart-button::after {
     content: '';
     position: absolute;
-    width: 100px;
-    height: 100px;
+    width: 60px;
+    height: 60px;
     border-radius: 50%;
     background: var(--color-primary);
 }
 
 .heart-button::before {
     bottom: 0;
-    left: -50px;
+    left: -30px;
 }
 
 .heart-button::after {
-    top: -50px;
+    top: -30px;
     right: 0;
 }
 
@@ -82,9 +82,9 @@
     }
 }
 
-/* Hover effects on heart button */
+/* Hover effects on heart button — heartbeat only on hover */
 .heart-button:hover {
-    animation: heartbeat 1s ease-in-out infinite, pulse-glow 2s ease-in-out infinite;
+    animation: heartbeat 1.5s ease-in-out infinite, pulse-glow 2s ease-in-out infinite;
 }
 
 /* Ensure pseudo-elements also glow on hover */
@@ -114,26 +114,26 @@
     }
 
     .heart-button {
-        width: 80px;
-        height: 80px;
+        width: 50px;
+        height: 50px;
     }
 
     .heart-button::before,
     .heart-button::after {
-        width: 80px;
-        height: 80px;
+        width: 50px;
+        height: 50px;
     }
 
     .heart-button::before {
-        left: -40px;
+        left: -25px;
     }
 
     .heart-button::after {
-        top: -40px;
+        top: -25px;
     }
 
     .heart-button-content {
-        font-size: 1rem;
+        font-size: 0.9rem;
     }
 
     .no-button {

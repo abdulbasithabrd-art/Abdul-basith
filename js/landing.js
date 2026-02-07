@@ -1,6 +1,7 @@
 /**
  * Landing page interactions
  * - No button dodge mechanics
+ * - Yes button celebration + navigation
  */
 
 (function() {
@@ -20,8 +21,12 @@
             yesButton.style.pointerEvents = 'none';
             if (noButton) noButton.style.display = 'none';
 
-            // Run celebration
-            await celebrate();
+            // Run celebration, then navigate regardless of confetti errors
+            try {
+                await celebrate();
+            } catch (err) {
+                console.warn('Confetti error (non-blocking):', err);
+            }
 
             // Small pause after celebration before transition
             await new Promise(resolve => setTimeout(resolve, 300));
@@ -32,11 +37,16 @@
     }
 
     async function celebrate() {
-        // Create heart shape from emoji
-        const heart = confetti.shapeFromText({ text: '❤️' });
+        // Try emoji heart shape, fall back to circle if not supported
+        var heart;
+        try {
+            heart = confetti.shapeFromText({ text: '❤️' });
+        } catch (e) {
+            heart = 'circle';
+        }
 
         // Main confetti burst from center
-        const burst1 = confetti({
+        var burst1 = confetti({
             particleCount: 100,
             spread: 70,
             origin: { y: 0.6 },
@@ -44,7 +54,7 @@
         });
 
         // Left side burst
-        const burst2 = confetti({
+        var burst2 = confetti({
             particleCount: 50,
             angle: 60,
             spread: 55,
@@ -53,7 +63,7 @@
         });
 
         // Right side burst
-        const burst3 = confetti({
+        var burst3 = confetti({
             particleCount: 50,
             angle: 120,
             spread: 55,
@@ -62,7 +72,7 @@
         });
 
         // Hearts explosion
-        const hearts = confetti({
+        var hearts = confetti({
             particleCount: 30,
             spread: 360,
             shapes: [heart],
@@ -77,45 +87,41 @@
     }
 
     function initLanding() {
-        const noButton = document.getElementById('btn-no');
+        var noButton = document.getElementById('btn-no');
         if (noButton) initDodgeButton(noButton);
 
         initYesButton();
     }
 
     function initDodgeButton(button) {
-        let isDodging = false;
+        // Immediately place the No button as fixed so it never
+        // causes flex reflow when it starts dodging
+        var rect = button.getBoundingClientRect();
+        button.style.position = 'fixed';
+        button.style.left = rect.left + 'px';
+        button.style.top = rect.top + 'px';
+        button.style.zIndex = '1000';
 
-        document.addEventListener('pointermove', (e) => {
-            const rect = button.getBoundingClientRect();
-            const btnCenterX = rect.left + rect.width / 2;
-            const btnCenterY = rect.top + rect.height / 2;
+        document.addEventListener('pointermove', function(e) {
+            var btnRect = button.getBoundingClientRect();
+            var btnCenterX = btnRect.left + btnRect.width / 2;
+            var btnCenterY = btnRect.top + btnRect.height / 2;
 
-            const deltaX = e.clientX - btnCenterX;
-            const deltaY = e.clientY - btnCenterY;
-            const distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
+            var deltaX = e.clientX - btnCenterX;
+            var deltaY = e.clientY - btnCenterY;
+            var distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
 
             if (distance < DODGE_THRESHOLD) {
-                if (!isDodging) {
-                    // Switch to fixed positioning on first dodge
-                    const currentRect = button.getBoundingClientRect();
-                    button.style.position = 'fixed';
-                    button.style.left = currentRect.left + 'px';
-                    button.style.top = currentRect.top + 'px';
-                    button.style.zIndex = '1000';
-                    isDodging = true;
-                }
-
                 // Move opposite direction from pointer
-                const angle = Math.atan2(deltaY, deltaX);
-                const moveX = -Math.cos(angle) * DODGE_DISTANCE;
-                const moveY = -Math.sin(angle) * DODGE_DISTANCE;
+                var angle = Math.atan2(deltaY, deltaX);
+                var moveX = -Math.cos(angle) * DODGE_DISTANCE;
+                var moveY = -Math.sin(angle) * DODGE_DISTANCE;
 
                 // Clamp to viewport bounds
-                const maxX = window.innerWidth - rect.width;
-                const maxY = window.innerHeight - rect.height;
-                const newX = Math.max(0, Math.min(maxX, rect.left + moveX));
-                const newY = Math.max(0, Math.min(maxY, rect.top + moveY));
+                var maxX = window.innerWidth - btnRect.width;
+                var maxY = window.innerHeight - btnRect.height;
+                var newX = Math.max(0, Math.min(maxX, btnRect.left + moveX));
+                var newY = Math.max(0, Math.min(maxY, btnRect.top + moveY));
 
                 button.style.left = newX + 'px';
                 button.style.top = newY + 'px';
