@@ -47,13 +47,14 @@
 /* Counter-rotate the text content */
 .heart-button-content {
     position: absolute;
-    top: 50%;
+    top: 40%;
     left: 50%;
     transform: translate(-50%, -50%) rotate(-45deg);
     color: white;
     font-weight: bold;
-    font-size: 1.2rem;
+    font-size: 0.85rem;
     z-index: 1;
+    white-space: nowrap;
 }
 
 /* Heartbeat animation */

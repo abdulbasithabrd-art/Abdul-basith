@@ -94,12 +94,17 @@
     }
 
     function initDodgeButton(button) {
-        // Immediately place the No button as fixed so it never
-        // causes flex reflow when it starts dodging
+        // Immediately place the No button as fixed, offset to the right
+        // of the heart button so it doesn't overlap on load
+        var yesBtn = document.getElementById('btn-yes');
+        var yesRect = yesBtn ? yesBtn.getBoundingClientRect() : null;
         var rect = button.getBoundingClientRect();
         button.style.position = 'fixed';
-        button.style.left = rect.left + 'px';
-        button.style.top = rect.top + 'px';
+        // Position to the right of the heart with spacing
+        var startLeft = yesRect ? yesRect.right + 40 : rect.left + 80;
+        var startTop = yesRect ? yesRect.top + yesRect.height / 2 - rect.height / 2 : rect.top;
+        button.style.left = startLeft + 'px';
+        button.style.top = startTop + 'px';
         button.style.zIndex = '1000';
 
         document.addEventListener('pointermove', function(e) {
