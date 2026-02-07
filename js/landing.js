@@ -105,9 +105,14 @@
     function initDodgeButton(button) {
         // Snapshot natural position, then fix it shifted right to avoid heart overlap
         var rect = button.getBoundingClientRect();
+        var baseX = rect.left + 152;
+        var baseY = rect.top - 77;
+        var offsetX = 0;
+        var offsetY = 0;
+
         button.style.position = 'fixed';
-        button.style.left = (rect.left + 152) + 'px';
-        button.style.top = (rect.top - 77) + 'px';
+        button.style.left = baseX + 'px';
+        button.style.top = baseY + 'px';
         button.style.zIndex = '1000';
         button.style.margin = '0';
 
@@ -126,14 +131,17 @@
                 var moveX = -Math.cos(angle) * DODGE_DISTANCE;
                 var moveY = -Math.sin(angle) * DODGE_DISTANCE;
 
-                // Clamp to viewport bounds
+                // Calculate new offset and clamp to viewport bounds
                 var maxX = window.innerWidth - btnRect.width;
                 var maxY = window.innerHeight - btnRect.height;
-                var newX = Math.max(0, Math.min(maxX, btnRect.left + moveX));
-                var newY = Math.max(0, Math.min(maxY, btnRect.top + moveY));
+                var newAbsX = Math.max(0, Math.min(maxX, btnRect.left + moveX));
+                var newAbsY = Math.max(0, Math.min(maxY, btnRect.top + moveY));
 
-                button.style.left = newX + 'px';
-                button.style.top = newY + 'px';
+                offsetX = newAbsX - baseX;
+                offsetY = newAbsY - baseY;
+
+                // Use transform for GPU-accelerated smooth movement
+                button.style.transform = 'translate(' + offsetX + 'px, ' + offsetY + 'px)';
             }
         }, { passive: true });
     }
