@@ -15,8 +15,8 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 1: Foundation & Setup** - Project scaffolding and hosting infrastructure
 - [x] **Phase 2: Landing Page Experience** - Question, interactive buttons, celebration
 - [x] **Phase 3: Transition Animation** - Animated message and auto-advance
-- [ ] **Phase 4: Photo Collage** - Final page with scattered floating photos
-- [ ] **Phase 5: Theme & Music Polish** - Consistent styling and background music
+- [x] **Phase 4: Photo Collage** - Final page with scattered floating photos
+- [x] **Phase 5: Theme & Music Polish** - Consistent styling and background music
 
 ## Phase Details
 
@@ -90,8 +90,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 05-01-PLAN.md — CSS theme tokens, animation polish, and reduced-motion accessibility
-- [ ] 05-02-PLAN.md — Background music download, fade-in audio handler, and end-to-end verification
+- [x] 05-01-PLAN.md — CSS theme tokens, animation polish, and reduced-motion accessibility
+- [x] 05-02-PLAN.md — Background music download, fade-in audio handler, and end-to-end verification
 
 ## Progress
 
@@ -104,4 +104,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | 2. Landing Page Experience | 2/2 | Complete | 2026-02-07 |
 | 3. Transition Animation | 1/1 | Complete | 2026-02-07 |
 | 4. Photo Collage | 1/1 | Complete | 2026-02-07 |
-| 5. Theme & Music Polish | 0/? | Not started | - |
+| 5. Theme & Music Polish | 2/2 | Complete | 2026-02-07 |
