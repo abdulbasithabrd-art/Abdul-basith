@@ -73,10 +73,10 @@ Plans:
   2. Photos appear as floating cards with rounded corners, soft shadows, and gentle bobbing animation
   3. Pink center box displays "I LOVE YOUUUUUU :** :))"
   4. Photos with different aspect ratios (portrait/landscape) all look good
-**Plans**: TBD
+**Plans**: 1 plan
 
 Plans:
-- [ ] 04-01: [To be planned]
+- [ ] 04-01-PLAN.md — Scattered photo collage with 28 floating cards, bobbing animations, and centered love message
 
 ### Phase 5: Theme & Music Polish
 **Goal**: Consistent romantic pink theme and music play throughout all three pages
