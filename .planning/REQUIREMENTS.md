@@ -21,10 +21,10 @@
 
 ### Collage Page
 
-- [ ] **COLL-01**: All 28 photos from Documents/ folder displayed scattered across page
-- [ ] **COLL-02**: Photos styled as floating cards (rounded corners, soft shadows, gentle bobbing)
-- [ ] **COLL-03**: Pink center box with "I LOVE YOUUUUUU :** :))"
-- [ ] **COLL-04**: Mixed aspect ratio photos handled gracefully
+- [x] **COLL-01**: All 28 photos from Documents/ folder displayed scattered across page
+- [x] **COLL-02**: Photos styled as floating cards (rounded corners, soft shadows, gentle bobbing)
+- [x] **COLL-03**: Pink center box with "I LOVE YOUUUUUU :** :))"
+- [x] **COLL-04**: Mixed aspect ratio photos handled gracefully
 
 ### Theme & Polish
 
@@ -68,10 +68,10 @@
 | TRANS-01 | Phase 3 | Complete |
 | TRANS-02 | Phase 3 | Complete |
 | TRANS-03 | Phase 3 | Complete |
-| COLL-01 | Phase 4 | Pending |
-| COLL-02 | Phase 4 | Pending |
-| COLL-03 | Phase 4 | Pending |
-| COLL-04 | Phase 4 | Pending |
+| COLL-01 | Phase 4 | Complete |
+| COLL-02 | Phase 4 | Complete |
+| COLL-03 | Phase 4 | Complete |
+| COLL-04 | Phase 4 | Complete |
 | THEME-01 | Phase 5 | Pending |
 | THEME-02 | Phase 5 | Pending |
 | THEME-03 | Phase 5 | Pending |

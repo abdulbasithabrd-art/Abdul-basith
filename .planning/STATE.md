@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-07)
 
 **Core value:** The moment she clicks "Yes" and sees the celebration — that surprise and delight is everything.
-**Current focus:** Phase 4 - Photo Collage
+**Current focus:** Phase 5 - Theme & Music Polish
 
 ## Current Position
 
-Phase: 4 of 5 (Photo Collage)
-Plan: 0 of 1 in current phase
-Status: Phase planned, ready for execution
-Last activity: 2026-02-07 — Created 04-01-PLAN.md (Photo Collage)
+Phase: 5 of 5 (Theme & Music Polish)
+Plan: 0 of ? in current phase
+Status: Phase 4 complete, Phase 5 not yet planned
+Last activity: 2026-02-07 — Completed Phase 4 (Photo Collage)
 
-Progress: [██████░░░░] 55%
+Progress: [████████░░] 80%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 5
+- Total plans completed: 6
 - Average duration: ~8 min
-- Total execution time: ~0.8 hours
+- Total execution time: ~1 hour
 
 **By Phase:**
 
@@ -30,6 +30,7 @@ Progress: [██████░░░░] 55%
 | 1. Foundation & Setup | 2 | ~15 min | ~8 min |
 | 2. Landing Page Experience | 2 | ~25 min | ~12 min |
 | 3. Transition Animation | 1 | ~6 min | ~6 min |
+| 4. Photo Collage | 1 | ~10 min | ~10 min |
 
 **Recent Trend:**
 - 01-01: ~10 min (SPA scaffold)
@@ -37,6 +38,7 @@ Progress: [██████░░░░] 55%
 - 02-01: ~2 min (Heart button + dodge mechanics)
 - 02-02: ~20 min (Confetti + transitions + checkpoint iterations)
 - 03-01: ~6 min (Romantic entrance animations + auto-advance timer)
+- 04-01: ~10 min (Scrolling banner photo collage)
 
 *Updated after each plan completion*
 
@@ -63,6 +65,9 @@ Progress: [██████░░░░] 55%
 | Staggered animation timing | Elegant sequential reveal | Image appears at 0.2s, text follows at 0.6s |
 | 4-second auto-advance | Balance appreciation with flow | Timer navigates to collage after 4s, with cleanup on manual click |
 | MutationObserver lifecycle | Prevent timer leaks | Watch active class changes to start/stop timer properly |
+| Scrolling banner rows for collage | User preferred motion over static grid | 3 rows scrolling right/left/right with duplicated photos for seamless loop |
+| Fixed overlay for center message | User preferred text on top of photos, no gap | position: fixed centered with z-index: 10 |
+| object-position: top for face photo | PHOTO-2026-02-06-17-15-32_1.jpg was cropping face | Shows upper part of image |
 
 ### Pending Todos
 
@@ -75,6 +80,6 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-07
-Stopped at: Phase 4 planned, ready for execution
+Stopped at: Phase 4 complete, Phase 5 ready to plan
 Resume file: None
-Next: Execute Phase 4 (/gsd:execute-phase 4)
+Next: Plan Phase 5 (/gsd:discuss-phase 5 or /gsd:plan-phase 5)
