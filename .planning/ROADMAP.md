@@ -45,10 +45,11 @@ Plans:
   3. No button dodges away from cursor and cannot be clicked
   4. Clicking Yes triggers hearts and confetti explosion
   5. After celebration completes, page smoothly transitions to page 2
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 02-01: [To be planned]
+- [ ] 02-01-PLAN.md — Heart-shaped Yes button with heartbeat/glow and dodging No button
+- [ ] 02-02-PLAN.md — Confetti celebration on Yes click and smooth fade transition to page 2
 
 ### Phase 3: Transition Animation
 **Goal**: User experiences the animated Valentine's message that auto-advances
@@ -99,7 +100,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation & Setup | 2/2 | Complete | 2026-02-07 |
-| 2. Landing Page Experience | 0/? | Not started | - |
+| 2. Landing Page Experience | 0/2 | Not started | - |
 | 3. Transition Animation | 0/? | Not started | - |
 | 4. Photo Collage | 0/? | Not started | - |
 | 5. Theme & Music Polish | 0/? | Not started | - |
