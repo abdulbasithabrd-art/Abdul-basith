@@ -1,8 +1,8 @@
 /**
- * Photo Collage Interactions
- * - Scattered photo positioning with grid-jitter algorithm
- * - 28 photos with random tilt, float timing, and bobbing variation
- * - Center love message overlay
+ * Photo Collage - Scrolling Banner Rows
+ * - 3 rows of photos scrolling in alternating directions
+ * - Center text gap between row 1 and rows 2-3
+ * - Photos duplicated per row for seamless infinite scroll
  * - MutationObserver lifecycle (init on view activation)
  */
 
@@ -41,111 +41,101 @@
         'PHOTO-2026-02-06-17-19-30_9.jpg'
     ];
 
+    // Photos that need object-position: top (show face)
+    const TOP_POSITION_PHOTOS = ['PHOTO-2026-02-06-17-15-32_1.jpg'];
+
     /**
-     * Clamp value between min and max
+     * Create a single photo card element
      */
-    function clamp(value, min, max) {
-        return Math.max(min, Math.min(max, value));
+    function createPhotoCard(filename) {
+        var card = document.createElement('div');
+        card.className = 'photo-card';
+
+        var img = document.createElement('img');
+        img.src = 'Documents/' + filename;
+        img.alt = 'Memory photo';
+        img.loading = 'eager';
+
+        if (TOP_POSITION_PHOTOS.indexOf(filename) !== -1) {
+            img.style.objectPosition = 'top';
+        }
+
+        card.appendChild(img);
+        return card;
     }
 
     /**
-     * Initialize photo collage with scattered positioning
+     * Create a scrolling banner row
+     */
+    function createBannerRow(photos, direction) {
+        var row = document.createElement('div');
+        row.className = 'photo-row';
+
+        var strip = document.createElement('div');
+        strip.className = 'photo-strip scroll-' + direction;
+
+        // Add photos twice for seamless infinite loop
+        for (var copy = 0; copy < 2; copy++) {
+            photos.forEach(function(filename) {
+                strip.appendChild(createPhotoCard(filename));
+            });
+        }
+
+        row.appendChild(strip);
+        return row;
+    }
+
+    /**
+     * Initialize photo collage with scrolling banner rows
      */
     function initializePhotoCollage() {
-        const container = document.querySelector('.photo-collage');
+        var container = document.querySelector('.photo-collage');
         if (!container) return;
 
         // Guard: only initialize once
         if (container.children.length > 0) return;
 
-        // Photos that need custom object-position (show face/top)
-        const topPositionPhotos = ['PHOTO-2026-02-06-17-15-32_1.jpg'];
+        // Split 28 photos into 3 rows: 10, 9, 9
+        var rows = [
+            PHOTO_FILENAMES.slice(0, 10),
+            PHOTO_FILENAMES.slice(10, 19),
+            PHOTO_FILENAMES.slice(19, 28)
+        ];
 
-        // Fit all photos in viewport with no overlap
-        const viewportWidth = window.innerWidth;
-        const viewportHeight = window.innerHeight;
-        const gap = 4; // small gap between cards
+        // Directions: right, left, right
+        var directions = ['right', 'left', 'right'];
 
-        // Find best grid: try column counts, pick the one that fills viewport best
-        let bestCols = 7;
-        let bestRows = Math.ceil(PHOTO_FILENAMES.length / bestCols);
-        for (let c = 5; c <= 10; c++) {
-            const r = Math.ceil(PHOTO_FILENAMES.length / c);
-            const cardW = (viewportWidth - gap * (c + 1)) / c;
-            const cardH = (viewportHeight - gap * (r + 1)) / r;
-            const bestCardW = (viewportWidth - gap * (bestCols + 1)) / bestCols;
-            const bestCardH = (viewportHeight - gap * (bestRows + 1)) / bestRows;
-            // Pick the layout where cards are largest while maintaining reasonable aspect ratio
-            if (Math.min(cardW, cardH * 0.8) > Math.min(bestCardW, bestCardH * 0.8)) {
-                bestCols = c;
-                bestRows = r;
-            }
-        }
+        // Row 1 - scrolls right
+        container.appendChild(createBannerRow(rows[0], directions[0]));
 
-        const columns = bestCols;
-        const rows = bestRows;
+        // Center text area
+        var textArea = document.createElement('div');
+        textArea.className = 'center-text-area';
+        var message = document.createElement('div');
+        message.className = 'center-message';
+        message.innerHTML = '<p>I LOVE YOUUUUUU :** :))</p>';
+        textArea.appendChild(message);
+        container.appendChild(textArea);
 
-        // Card dimensions fill their cell (minus gaps)
-        const cardWidth = (viewportWidth - gap * (columns + 1)) / columns;
-        const cardHeight = (viewportHeight - gap * (rows + 1)) / rows;
+        // Row 2 - scrolls left
+        container.appendChild(createBannerRow(rows[1], directions[1]));
 
-        // Create photo cards in a tight grid filling the viewport
-        PHOTO_FILENAMES.forEach((filename, index) => {
-            const col = index % columns;
-            const row = Math.floor(index / columns);
-
-            // Position: gap + col * (cardWidth + gap)
-            const finalX = gap + col * (cardWidth + gap);
-            const finalY = gap + row * (cardHeight + gap);
-
-            // Create photo card element
-            const card = document.createElement('div');
-            card.className = 'photo-card';
-
-            // Position and size the card to fill its grid cell
-            card.style.left = finalX + 'px';
-            card.style.top = finalY + 'px';
-            card.style.width = cardWidth + 'px';
-            card.style.height = cardHeight + 'px';
-
-            // Staggered entrance delay
-            card.style.setProperty('--delay', index);
-
-            // Create image element
-            const img = document.createElement('img');
-            img.src = 'Documents/' + filename;
-            img.alt = 'Memory photo';
-            img.loading = 'eager';
-
-            // Custom object-position for specific photos (show face)
-            if (topPositionPhotos.includes(filename)) {
-                img.style.objectPosition = 'top';
-            }
-
-            card.appendChild(img);
-            container.appendChild(card);
-        });
-
-        // Create center message overlay
-        const centerMessage = document.createElement('div');
-        centerMessage.className = 'center-message';
-        centerMessage.innerHTML = '<p>I LOVE YOUUUUUU :** :))</p>';
-        container.appendChild(centerMessage);
+        // Row 3 - scrolls right
+        container.appendChild(createBannerRow(rows[2], directions[2]));
     }
 
     /**
      * Initialize collage system
      */
     function init() {
-        const collageView = document.getElementById('view-collage');
+        var collageView = document.getElementById('view-collage');
         if (!collageView) return;
 
         // Watch for active class changes to trigger initialization
-        const observer = new MutationObserver((mutations) => {
-            mutations.forEach((mutation) => {
+        var observer = new MutationObserver(function(mutations) {
+            mutations.forEach(function(mutation) {
                 if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
                     if (collageView.classList.contains('active')) {
-                        // View activated - initialize collage (runs once due to guard)
                         initializePhotoCollage();
                     }
                 }
