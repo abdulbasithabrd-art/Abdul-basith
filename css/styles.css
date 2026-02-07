@@ -122,14 +122,18 @@ h2 {
 .heart-frame {
     display: inline-block;
     margin-bottom: 1.5rem;
+    background: white;
+    padding: 8px;
+    clip-path: path('M150 270 C150 270 25 185 25 100 C25 58 58 25 100 25 C122 25 142 38 150 58 C158 38 178 25 200 25 C242 25 275 58 275 100 C275 185 150 270 150 270Z');
+    filter: drop-shadow(0 4px 15px rgba(255, 105, 180, 0.4));
 }
 
 .heart-image {
-    width: 220px;
-    height: 220px;
+    width: 300px;
+    height: 300px;
     object-fit: cover;
-    clip-path: path('M110 190 C110 190 20 130 20 75 C20 45 45 20 75 20 C90 20 105 30 110 45 C115 30 130 20 145 20 C175 20 200 45 200 75 C200 130 110 190 110 190Z');
-    filter: drop-shadow(0 4px 15px rgba(255, 105, 180, 0.4));
+    display: block;
+    clip-path: path('M150 270 C150 270 25 185 25 100 C25 58 58 25 100 25 C122 25 142 38 150 58 C158 38 178 25 200 25 C242 25 275 58 275 100 C275 185 150 270 150 270Z');
 }
 
 /* Responsive Design */

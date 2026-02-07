@@ -28,8 +28,8 @@
                 console.warn('Confetti error (non-blocking):', err);
             }
 
-            // Small pause after celebration before transition
-            await new Promise(resolve => setTimeout(resolve, 300));
+            // Brief pause before transition
+            await new Promise(resolve => setTimeout(resolve, 100));
 
             // Navigate to transition view — with fallback for file:// protocol
             try {
@@ -56,6 +56,7 @@
             particleCount: 100,
             spread: 70,
             origin: { y: 0.6 },
+            ticks: 50,
             colors: ['#FF69B4', '#FFB6C1', '#FF1493', '#FFC0CB', '#FF85B3']
         });
 
@@ -65,6 +66,7 @@
             angle: 60,
             spread: 55,
             origin: { x: 0, y: 0.7 },
+            ticks: 50,
             colors: ['#FF69B4', '#FFB6C1', '#FF1493']
         });
 
@@ -74,6 +76,7 @@
             angle: 120,
             spread: 55,
             origin: { x: 1, y: 0.7 },
+            ticks: 50,
             colors: ['#FF69B4', '#FFB6C1', '#FF1493']
         });
 
@@ -84,11 +87,11 @@
             shapes: [heart],
             scalar: 2,
             gravity: 0.8,
-            ticks: 100,
+            ticks: 50,
             origin: { y: 0.5 }
         });
 
-        // Wait for all animations to complete (~3-4 seconds)
+        // Wait for all animations to complete (~1.5 seconds)
         await Promise.all([burst1, burst2, burst3, hearts]);
     }
 
