@@ -59,23 +59,18 @@
     display: block;
 }
 
-/* Center text area — sits between row 1 and row 2 */
-.center-text-area {
-    flex: 0 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.75rem 0;
-    background-color: var(--color-background);
-}
-
-/* Love message */
+/* Love message — fixed overlay centered on screen */
 .center-message {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
     background-color: var(--color-primary);
     color: white;
     padding: 1rem 2.5rem;
     border-radius: 16px;
     box-shadow: 0 8px 24px rgba(255, 105, 180, 0.4);
+    z-index: 10;
     font-size: 1.8rem;
     font-weight: bold;
     text-align: center;

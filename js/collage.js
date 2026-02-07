@@ -105,23 +105,16 @@
         // Directions: right, left, right
         var directions = ['right', 'left', 'right'];
 
-        // Row 1 - scrolls right
+        // All 3 banner rows
         container.appendChild(createBannerRow(rows[0], directions[0]));
+        container.appendChild(createBannerRow(rows[1], directions[1]));
+        container.appendChild(createBannerRow(rows[2], directions[2]));
 
-        // Center text area
-        var textArea = document.createElement('div');
-        textArea.className = 'center-text-area';
+        // Center message overlay (floats on top of photos)
         var message = document.createElement('div');
         message.className = 'center-message';
         message.innerHTML = '<p>I LOVE YOUUUUUU :** :))</p>';
-        textArea.appendChild(message);
-        container.appendChild(textArea);
-
-        // Row 2 - scrolls left
-        container.appendChild(createBannerRow(rows[1], directions[1]));
-
-        // Row 3 - scrolls right
-        container.appendChild(createBannerRow(rows[2], directions[2]));
+        container.appendChild(message);
     }
 
     /**
