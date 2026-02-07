@@ -58,58 +58,58 @@
         // Guard: only initialize once
         if (container.children.length > 0) return;
 
-        // Determine card dimensions based on viewport
-        const isMobile = window.innerWidth <= 768;
-        const cardWidth = isMobile ? 140 : 200;
-        const cardHeight = isMobile ? 170 : 250;
-
         // Photos that need custom object-position (show face/top)
         const topPositionPhotos = ['PHOTO-2026-02-06-17-15-32_1.jpg'];
 
-        // Fit all photos within viewport (no scrolling)
+        // Fit all photos in viewport with no overlap
         const viewportWidth = window.innerWidth;
         const viewportHeight = window.innerHeight;
+        const gap = 4; // small gap between cards
 
-        // Calculate grid to fill viewport
-        const columns = Math.ceil(Math.sqrt(PHOTO_FILENAMES.length * (viewportWidth / viewportHeight)));
-        const rows = Math.ceil(PHOTO_FILENAMES.length / columns);
+        // Find best grid: try column counts, pick the one that fills viewport best
+        let bestCols = 7;
+        let bestRows = Math.ceil(PHOTO_FILENAMES.length / bestCols);
+        for (let c = 5; c <= 10; c++) {
+            const r = Math.ceil(PHOTO_FILENAMES.length / c);
+            const cardW = (viewportWidth - gap * (c + 1)) / c;
+            const cardH = (viewportHeight - gap * (r + 1)) / r;
+            const bestCardW = (viewportWidth - gap * (bestCols + 1)) / bestCols;
+            const bestCardH = (viewportHeight - gap * (bestRows + 1)) / bestRows;
+            // Pick the layout where cards are largest while maintaining reasonable aspect ratio
+            if (Math.min(cardW, cardH * 0.8) > Math.min(bestCardW, bestCardH * 0.8)) {
+                bestCols = c;
+                bestRows = r;
+            }
+        }
 
-        // Cell size based on viewport
-        const cellWidth = viewportWidth / columns;
-        const cellHeight = viewportHeight / rows;
+        const columns = bestCols;
+        const rows = bestRows;
 
-        // Create photo cards spread across entire viewport
+        // Card dimensions fill their cell (minus gaps)
+        const cardWidth = (viewportWidth - gap * (columns + 1)) / columns;
+        const cardHeight = (viewportHeight - gap * (rows + 1)) / rows;
+
+        // Create photo cards in a tight grid filling the viewport
         PHOTO_FILENAMES.forEach((filename, index) => {
-            // Grid position
             const col = index % columns;
             const row = Math.floor(index / columns);
 
-            // Center each card within its cell
-            const baseX = col * cellWidth + (cellWidth - cardWidth) / 2;
-            const baseY = row * cellHeight + (cellHeight - cardHeight) / 2;
-
-            // Add random jitter for organic scatter
-            const jitterX = (Math.random() - 0.5) * cellWidth * 0.5;
-            const jitterY = (Math.random() - 0.5) * cellHeight * 0.5;
-
-            // Final clamped position (keep within viewport)
-            const finalX = clamp(baseX + jitterX, 0, viewportWidth - cardWidth);
-            const finalY = clamp(baseY + jitterY, 0, viewportHeight - cardHeight);
+            // Position: gap + col * (cardWidth + gap)
+            const finalX = gap + col * (cardWidth + gap);
+            const finalY = gap + row * (cardHeight + gap);
 
             // Create photo card element
             const card = document.createElement('div');
             card.className = 'photo-card';
 
-            // Position the card
+            // Position and size the card to fill its grid cell
             card.style.left = finalX + 'px';
             card.style.top = finalY + 'px';
+            card.style.width = cardWidth + 'px';
+            card.style.height = cardHeight + 'px';
 
-            // Set animation variation via CSS custom properties
+            // Staggered entrance delay
             card.style.setProperty('--delay', index);
-            card.style.setProperty('--float-duration', (2.5 + Math.random()) + 's');
-            card.style.setProperty('--base-r', (Math.random() * 10 - 5) + 'deg');
-            card.style.setProperty('--float-y', -(10 + Math.random() * 10) + 'px');
-            card.style.setProperty('--float-r', (Math.random() * 4 - 2) + 'deg');
 
             // Create image element
             const img = document.createElement('img');

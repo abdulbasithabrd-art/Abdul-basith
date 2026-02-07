@@ -16,20 +16,17 @@
     background-color: var(--color-background);
 }
 
-/* Photo Card - Floating scattered photos */
+/* Photo Card - Grid-placed photos with entrance animation */
 .photo-card {
     position: absolute;
-    width: 200px;
-    height: 250px;
-    border-radius: 12px;
+    border-radius: 8px;
     overflow: hidden;
-    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.15));
+    filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.15));
     will-change: transform;
     opacity: 0;
-    /* Entrance animation then continuous float */
-    animation: fadeInScale 0.6s ease-out forwards, float var(--float-duration, 3s) ease-in-out infinite;
-    /* Stagger entrance, delay float until entrance completes */
-    animation-delay: calc(var(--delay) * 0.08s), calc(var(--delay) * 0.08s + 0.6s);
+    /* Entrance animation only — no float to avoid overlap */
+    animation: fadeInScale 0.6s ease-out forwards;
+    animation-delay: calc(var(--delay) * 0.08s);
 }
 
 .photo-card img {
@@ -86,11 +83,6 @@
 
 /* Responsive - Mobile */
 @media (max-width: 768px) {
-    .photo-card {
-        width: 140px;
-        height: 170px;
-    }
-
     .center-message {
         font-size: 1.2rem;
         padding: 1rem 1.5rem;
