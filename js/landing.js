@@ -100,11 +100,10 @@
     }
 
     function initDodgeButton(button) {
-        // Let the button render in its natural flex position (below the heart)
-        // then snapshot that position and switch to fixed
+        // Snapshot natural position, then fix it shifted right to avoid heart overlap
         var rect = button.getBoundingClientRect();
         button.style.position = 'fixed';
-        button.style.left = rect.left + 'px';
+        button.style.left = (rect.left + 75) + 'px';
         button.style.top = rect.top + 'px';
         button.style.zIndex = '1000';
         button.style.margin = '0';

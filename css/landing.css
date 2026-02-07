@@ -15,8 +15,8 @@
 /* Heart-shaped Yes Button */
 .heart-button {
     position: relative;
-    width: 60px;
-    height: 60px;
+    width: 75px;
+    height: 75px;
     background: var(--color-primary);
     transform: rotate(45deg);
     border: none;
@@ -29,31 +29,31 @@
 .heart-button::after {
     content: '';
     position: absolute;
-    width: 60px;
-    height: 60px;
+    width: 75px;
+    height: 75px;
     border-radius: 50%;
     background: var(--color-primary);
 }
 
 .heart-button::before {
     bottom: 0;
-    left: -30px;
+    left: -37px;
 }
 
 .heart-button::after {
-    top: -30px;
+    top: -37px;
     right: 0;
 }
 
-/* Counter-rotate the text content — visual center of heart is upper-left in pre-rotation coords */
+/* Counter-rotate the text content — visual center of heart shape */
 .heart-button-content {
     position: absolute;
-    top: 20%;
-    left: 30%;
+    top: 30%;
+    left: 40%;
     transform: translate(-50%, -50%) rotate(-45deg);
     color: white;
     font-weight: bold;
-    font-size: 0.8rem;
+    font-size: 0.85rem;
     z-index: 1;
     white-space: nowrap;
 }
