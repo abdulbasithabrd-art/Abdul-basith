@@ -87,10 +87,11 @@ Plans:
   2. All animations throughout the site are smooth and polished
   3. Soft romantic background music plays continuously across all pages
   4. Music continues playing when transitioning between pages
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 05-01: [To be planned]
+- [ ] 05-01-PLAN.md — CSS theme tokens, animation polish, and reduced-motion accessibility
+- [ ] 05-02-PLAN.md — Background music download, fade-in audio handler, and end-to-end verification
 
 ## Progress
 
