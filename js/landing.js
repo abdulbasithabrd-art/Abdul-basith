@@ -103,8 +103,8 @@
         // Snapshot natural position, then fix it shifted right to avoid heart overlap
         var rect = button.getBoundingClientRect();
         button.style.position = 'fixed';
-        button.style.left = (rect.left + 190) + 'px';
-        button.style.top = (rect.top - 115) + 'px';
+        button.style.left = (rect.left + 152) + 'px';
+        button.style.top = (rect.top - 77) + 'px';
         button.style.zIndex = '1000';
         button.style.margin = '0';
 
