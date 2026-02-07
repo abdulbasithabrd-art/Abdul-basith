@@ -1,0 +1,86 @@
+# Requirements: BeMyValentine
+
+**Defined:** 2026-02-07
+**Core Value:** The moment she clicks "Yes" and sees the celebration — that surprise and delight is everything.
+
+## v1 Requirements
+
+### Landing Page
+
+- [ ] **LAND-01**: Page displays "Will you be my Valentine Bubu?" as main heading
+- [ ] **LAND-02**: Heart-shaped Yes button that beats/glows pink on hover
+- [ ] **LAND-03**: No button that dodges away from cursor (impossible to click)
+- [ ] **LAND-04**: Clicking Yes triggers hearts/confetti celebration explosion
+- [ ] **LAND-05**: After celebration, smoothly transitions to page 2
+
+### Transition Page
+
+- [ ] **TRANS-01**: Displays "Happy Valentine's day Bubuuuuuuuu" with romantic animated entrance
+- [ ] **TRANS-02**: Page auto-advances to collage page after 4 seconds
+- [ ] **TRANS-03**: Smooth animated transition between pages
+
+### Collage Page
+
+- [ ] **COLL-01**: All 28 photos from Documents/ displayed scattered across page
+- [ ] **COLL-02**: Photos styled as floating cards (rounded corners, soft shadows, gentle bobbing)
+- [ ] **COLL-03**: Pink center box with "I LOVE YOUUUUUU :** :))"
+- [ ] **COLL-04**: Mixed aspect ratio photos handled gracefully
+
+### Theme & Polish
+
+- [ ] **THEME-01**: Pink/romantic color scheme across all pages
+- [ ] **THEME-02**: Beautiful, polished UI with smooth animations throughout
+- [ ] **THEME-03**: Soft romantic background music plays across all pages
+
+### Deployment
+
+- [ ] **DEPLOY-01**: Site deployed to free hosting (GitHub Pages)
+- [ ] **DEPLOY-02**: Shareable link that starts at landing page every visit
+
+## v2 Requirements
+
+### Enhancements
+
+- **ENH-01**: Photo click to enlarge (lightbox view)
+- **ENH-02**: Mobile responsive layout
+- **ENH-03**: Custom background music upload
+
+## Out of Scope
+
+| Feature | Reason |
+|---------|--------|
+| Backend/database | Pure static site, no server needed |
+| User accounts/login | Just a shared link, two people |
+| Video content | Photos only for v1 |
+| Mobile app | Web link is sufficient |
+
+## Traceability
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| LAND-01 | - | Pending |
+| LAND-02 | - | Pending |
+| LAND-03 | - | Pending |
+| LAND-04 | - | Pending |
+| LAND-05 | - | Pending |
+| TRANS-01 | - | Pending |
+| TRANS-02 | - | Pending |
+| TRANS-03 | - | Pending |
+| COLL-01 | - | Pending |
+| COLL-02 | - | Pending |
+| COLL-03 | - | Pending |
+| COLL-04 | - | Pending |
+| THEME-01 | - | Pending |
+| THEME-02 | - | Pending |
+| THEME-03 | - | Pending |
+| DEPLOY-01 | - | Pending |
+| DEPLOY-02 | - | Pending |
+
+**Coverage:**
+- v1 requirements: 17 total
+- Mapped to phases: 0
+- Unmapped: 17
+
+---
+*Requirements defined: 2026-02-07*
+*Last updated: 2026-02-07 after initial definition*
