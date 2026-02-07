@@ -63,13 +63,16 @@
         const cardWidth = isMobile ? 140 : 200;
         const cardHeight = isMobile ? 170 : 250;
 
-        // Calculate grid-based scatter layout
+        // Photos that need custom object-position (show face/top)
+        const topPositionPhotos = ['PHOTO-2026-02-06-17-15-32_1.jpg'];
+
+        // Calculate grid-based scatter layout (tight spacing for cluttered look)
         const viewportWidth = window.innerWidth;
-        const columns = Math.floor(viewportWidth / (cardWidth * 1.3));
+        const columns = Math.floor(viewportWidth / (cardWidth * 0.95));
         const rows = Math.ceil(PHOTO_FILENAMES.length / columns);
 
         // Set container height to accommodate all photos
-        const containerHeight = rows * (cardHeight * 1.4) + 100;
+        const containerHeight = rows * (cardHeight * 0.95) + 100;
         container.style.minHeight = containerHeight + 'px';
 
         // Create photo cards with grid-jitter positioning
@@ -78,13 +81,13 @@
             const col = index % columns;
             const row = Math.floor(index / columns);
 
-            // Base position from grid
-            const baseX = col * (viewportWidth / columns) + (cardWidth * 0.2);
-            const baseY = row * (cardHeight * 1.4) + (cardHeight * 0.3);
+            // Base position from grid (tight spacing for cluttered overlap)
+            const baseX = col * (viewportWidth / columns) + (cardWidth * 0.1);
+            const baseY = row * (cardHeight * 0.95) + (cardHeight * 0.15);
 
             // Add random jitter for organic scatter
-            const jitterX = (Math.random() - 0.5) * cardWidth * 0.6;
-            const jitterY = (Math.random() - 0.5) * cardHeight * 0.5;
+            const jitterX = (Math.random() - 0.5) * cardWidth * 0.8;
+            const jitterY = (Math.random() - 0.5) * cardHeight * 0.7;
 
             // Final clamped position
             const finalX = clamp(baseX + jitterX, 10, viewportWidth - cardWidth - 10);
@@ -110,6 +113,11 @@
             img.src = 'Documents/' + filename;
             img.alt = 'Memory photo';
             img.loading = 'eager';
+
+            // Custom object-position for specific photos (show face)
+            if (topPositionPhotos.includes(filename)) {
+                img.style.objectPosition = 'top';
+            }
 
             card.appendChild(img);
             container.appendChild(card);
