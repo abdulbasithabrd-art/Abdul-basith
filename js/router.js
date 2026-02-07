@@ -1,9 +1,13 @@
 /**
  * Vanilla JavaScript SPA Router using History API
  * Handles view switching without page reloads
+ * Base-path aware for GitHub Pages subdirectory deployment
  */
 
-// Route map: maps URL paths to view element IDs
+// Auto-detect base path from current URL (e.g., /BeMyValentine/)
+const BASE_PATH = location.pathname.replace(/\/$/, '') || '';
+
+// Route map: maps logical paths to view element IDs
 const routes = {
     '/': 'view-landing',
     '/transition': 'view-transition',
@@ -12,43 +16,35 @@ const routes = {
 
 /**
  * Navigate to a new view programmatically
- * @param {string} path - The route path to navigate to
+ * @param {string} path - The logical route path (e.g., '/transition')
  */
 function navigate(path) {
-    // Update browser history
-    history.pushState({ path }, '', path);
-
-    // Render the new view
+    history.pushState({ path }, '', BASE_PATH + path);
     renderView(path);
 }
 
 /**
  * Render the view corresponding to the given path
- * @param {string} path - The route path to render
+ * @param {string} path - The logical route path
  */
 function renderView(path) {
-    // Look up the view ID from the routes map
     const viewId = routes[path] || 'view-landing';
 
-    // Hide all views
-    const allViews = document.querySelectorAll('.view');
-    allViews.forEach(view => {
+    document.querySelectorAll('.view').forEach(view => {
         view.classList.remove('active');
     });
 
-    // Show the target view
     const targetView = document.getElementById(viewId);
     if (targetView) {
         targetView.classList.add('active');
     }
 
-    // Scroll to top of page
     window.scrollTo(0, 0);
 }
 
 /**
  * Handle browser back/forward button navigation
- * Uses setTimeout to avoid stale state issues (critical for correct behavior)
+ * Uses setTimeout to avoid stale state issues
  */
 window.addEventListener('popstate', (event) => {
     setTimeout(() => {
@@ -62,10 +58,7 @@ window.addEventListener('popstate', (event) => {
  * DEPLOY-02: Always start at landing page for shareable link
  */
 (function initRouter() {
-    // Always replace current state with landing page
-    // This ensures every fresh visit starts at the landing view
-    history.replaceState({ path: '/' }, '', '/');
+    history.replaceState({ path: '/' }, '', BASE_PATH + '/');
 })();
 
-// Export navigate to window for use in onclick handlers
 window.navigate = navigate;
