@@ -13,7 +13,7 @@ A 5-phase journey from empty repository to deployed Valentine's Day surprise. Ea
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation & Setup** - Project scaffolding and hosting infrastructure
-- [ ] **Phase 2: Landing Page Experience** - Question, interactive buttons, celebration
+- [x] **Phase 2: Landing Page Experience** - Question, interactive buttons, celebration
 - [ ] **Phase 3: Transition Animation** - Animated message and auto-advance
 - [ ] **Phase 4: Photo Collage** - Final page with scattered floating photos
 - [ ] **Phase 5: Theme & Music Polish** - Consistent styling and background music
@@ -48,8 +48,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 02-01-PLAN.md — Heart-shaped Yes button with heartbeat/glow and dodging No button
-- [ ] 02-02-PLAN.md — Confetti celebration on Yes click and smooth fade transition to page 2
+- [x] 02-01-PLAN.md — Heart-shaped Yes button with heartbeat/glow and dodging No button
+- [x] 02-02-PLAN.md — Confetti celebration on Yes click and smooth fade transition to page 2
 
 ### Phase 3: Transition Animation
 **Goal**: User experiences the animated Valentine's message that auto-advances
@@ -100,7 +100,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation & Setup | 2/2 | Complete | 2026-02-07 |
-| 2. Landing Page Experience | 0/2 | Not started | - |
+| 2. Landing Page Experience | 2/2 | Complete | 2026-02-07 |
 | 3. Transition Animation | 0/? | Not started | - |
 | 4. Photo Collage | 0/? | Not started | - |
 | 5. Theme & Music Polish | 0/? | Not started | - |
