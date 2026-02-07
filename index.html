@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#FF69B4">
     <title>Be My Valentine?</title>
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/landing.css">
 </head>
 <body>
     <!-- Hidden audio element for background music -->
@@ -17,7 +18,12 @@
     <div id="view-landing" class="view active">
         <div class="view-content">
             <h1>Will you be my Valentine Bubu?</h1>
-            <button id="btn-yes" class="btn-primary" onclick="navigate('/transition')">Yes</button>
+            <div class="landing-buttons">
+                <button id="btn-yes" class="heart-button" aria-label="Yes, be my Valentine">
+                    <span class="heart-button-content">Yes!</span>
+                </button>
+                <button id="btn-no" class="no-button" aria-label="No button (it will dodge away!)">No</button>
+            </div>
         </div>
     </div>
 
@@ -42,5 +48,6 @@
 
     <script src="js/router.js"></script>
     <script src="js/app.js"></script>
+    <script src="js/landing.js"></script>
 </body>
 </html>

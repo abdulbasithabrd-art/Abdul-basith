@@ -1,0 +1,143 @@
+/* Landing Page Specific Styles */
+
+/* Button Container Layout */
+.landing-buttons {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+
+/* Heart-shaped Yes Button */
+.heart-button {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    background: var(--color-primary);
+    transform: rotate(45deg);
+    border: none;
+    cursor: pointer;
+    will-change: transform;
+    animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+/* Heart shape pseudo-elements */
+.heart-button::before,
+.heart-button::after {
+    content: '';
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: var(--color-primary);
+}
+
+.heart-button::before {
+    bottom: 0;
+    left: -50px;
+}
+
+.heart-button::after {
+    top: -50px;
+    right: 0;
+}
+
+/* Counter-rotate the text content */
+.heart-button-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-45deg);
+    color: white;
+    font-weight: bold;
+    font-size: 1.2rem;
+    z-index: 1;
+}
+
+/* Heartbeat animation */
+@keyframes heartbeat {
+    0%, 100% {
+        transform: rotate(45deg) scale(1);
+    }
+    25% {
+        transform: rotate(45deg) scale(1.1);
+    }
+    50% {
+        transform: rotate(45deg) scale(1);
+    }
+    75% {
+        transform: rotate(45deg) scale(1.15);
+    }
+}
+
+/* Pulse glow animation for hover */
+@keyframes pulse-glow {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(255, 105, 180, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 40px rgba(255, 105, 180, 0.8), 0 0 60px rgba(255, 105, 180, 0.6);
+    }
+}
+
+/* Hover effects on heart button */
+.heart-button:hover {
+    animation: heartbeat 1s ease-in-out infinite, pulse-glow 2s ease-in-out infinite;
+}
+
+/* Ensure pseudo-elements also glow on hover */
+.heart-button:hover::before,
+.heart-button:hover::after {
+    box-shadow: inherit;
+}
+
+/* No Button Styles */
+.no-button {
+    position: relative;
+    padding: 0.75rem 2rem;
+    font-size: 1rem;
+    background: var(--color-secondary);
+    color: var(--color-text);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease-out;
+    font-family: var(--font-family);
+}
+
+/* Responsive Design for Landing Page */
+@media (max-width: 768px) {
+    .landing-buttons {
+        gap: 1.5rem;
+    }
+
+    .heart-button {
+        width: 80px;
+        height: 80px;
+    }
+
+    .heart-button::before,
+    .heart-button::after {
+        width: 80px;
+        height: 80px;
+    }
+
+    .heart-button::before {
+        left: -40px;
+    }
+
+    .heart-button::after {
+        top: -40px;
+    }
+
+    .heart-button-content {
+        font-size: 1rem;
+    }
+
+    .no-button {
+        padding: 0.6rem 1.5rem;
+        font-size: 0.9rem;
+    }
+}
