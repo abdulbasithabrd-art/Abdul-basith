@@ -66,32 +66,35 @@
         // Photos that need custom object-position (show face/top)
         const topPositionPhotos = ['PHOTO-2026-02-06-17-15-32_1.jpg'];
 
-        // Calculate grid-based scatter layout (tight spacing for cluttered look)
+        // Fit all photos within viewport (no scrolling)
         const viewportWidth = window.innerWidth;
-        const columns = Math.floor(viewportWidth / (cardWidth * 0.95));
+        const viewportHeight = window.innerHeight;
+
+        // Calculate grid to fill viewport
+        const columns = Math.ceil(Math.sqrt(PHOTO_FILENAMES.length * (viewportWidth / viewportHeight)));
         const rows = Math.ceil(PHOTO_FILENAMES.length / columns);
 
-        // Set container height to accommodate all photos
-        const containerHeight = rows * (cardHeight * 0.95) + 100;
-        container.style.minHeight = containerHeight + 'px';
+        // Cell size based on viewport
+        const cellWidth = viewportWidth / columns;
+        const cellHeight = viewportHeight / rows;
 
-        // Create photo cards with grid-jitter positioning
+        // Create photo cards spread across entire viewport
         PHOTO_FILENAMES.forEach((filename, index) => {
             // Grid position
             const col = index % columns;
             const row = Math.floor(index / columns);
 
-            // Base position from grid (tight spacing for cluttered overlap)
-            const baseX = col * (viewportWidth / columns) + (cardWidth * 0.1);
-            const baseY = row * (cardHeight * 0.95) + (cardHeight * 0.15);
+            // Center each card within its cell
+            const baseX = col * cellWidth + (cellWidth - cardWidth) / 2;
+            const baseY = row * cellHeight + (cellHeight - cardHeight) / 2;
 
             // Add random jitter for organic scatter
-            const jitterX = (Math.random() - 0.5) * cardWidth * 0.8;
-            const jitterY = (Math.random() - 0.5) * cardHeight * 0.7;
+            const jitterX = (Math.random() - 0.5) * cellWidth * 0.5;
+            const jitterY = (Math.random() - 0.5) * cellHeight * 0.5;
 
-            // Final clamped position
-            const finalX = clamp(baseX + jitterX, 10, viewportWidth - cardWidth - 10);
-            const finalY = clamp(baseY + jitterY, 10, containerHeight - cardHeight - 10);
+            // Final clamped position (keep within viewport)
+            const finalX = clamp(baseX + jitterX, 0, viewportWidth - cardWidth);
+            const finalY = clamp(baseY + jitterY, 0, viewportHeight - cardHeight);
 
             // Create photo card element
             const card = document.createElement('div');

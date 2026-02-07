@@ -11,8 +11,9 @@
 .photo-collage {
     position: relative;
     width: 100%;
-    min-height: 100vh;
+    height: 100vh;
     overflow: hidden;
+    background-color: var(--color-background);
 }
 
 /* Photo Card - Floating scattered photos */
